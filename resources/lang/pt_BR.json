@@ -1,0 +1,45 @@
+{
+    "catalog_desc": "Integre documentos e arquivos do Google Drive via OAuth2 para seus agentes pesquisarem e consultarem arquivos com segurança.",
+    "guide_title": "Conecte o Google Drive via OAuth2",
+    "guide_desc": "Crie credenciais OAuth 2.0 no Google Cloud, salve Client ID e Client Secret abaixo e clique em \"Conectar com Google\" para autorizar acesso somente leitura aos seus arquivos.",
+    "status_connected": "Conta conectada",
+    "status_disconnected": "Não conectada",
+    "step_1": "Ative a \"Google Drive API\" no Google Cloud e crie um \"ID do cliente OAuth 2.0 (Aplicativo da Web)\" usando a URI de redirecionamento abaixo.",
+    "step_2": "Cole o Client ID e o Client Secret nos campos abaixo e clique em \"Salvar\".",
+    "step_3": "Clique em \"Conectar com Google\" para autorizar sua conta e depois em \"Testar conexão\" para validar o acesso.",
+    "open_console_btn": "Abrir Google Cloud Credentials",
+    "enable_api_badge": "Ativar Google Drive API",
+    "docs_link": "Documentação oficial da Google Drive API",
+    "redirect_uri_label": "URI de redirecionamento autorizada (copie para o Google Cloud):",
+    "connect_google_btn": "Conectar com Google",
+    "reconnect_google_btn": "Reconectar conta Google",
+    "oauth_save_first_hint": "Salve o Client ID e o Client Secret primeiro para liberar o botão de autorização OAuth2.",
+    "fields": {
+        "client_id": {
+            "label": "OAuth Client ID",
+            "hint": "Identificador público do aplicativo OAuth 2.0 criado no Google Cloud Console."
+        },
+        "client_secret": {
+            "label": "OAuth Client Secret",
+            "hint": "Chave secreta armazenada de forma criptografada."
+        },
+        "access_token": {
+            "label": "Access Token (preenchido pelo OAuth2)",
+            "hint": "Gerado automaticamente após autorizar com o Google."
+        },
+        "refresh_token": {
+            "label": "Refresh Token (preenchido pelo OAuth2)",
+            "hint": "Usado para renovar automaticamente o acesso quando o token expirar."
+        }
+    },
+    "advanced_toggle": "Tokens OAuth2 (preenchidos automaticamente)",
+    "advanced_hint": "Estes tokens são gravados automaticamente ao conectar com o Google. Só edite manualmente se estiver importando credenciais existentes.",
+    "show_key": "Mostrar",
+    "hide_key": "Ocultar",
+    "test_key_btn": "Testar conexão",
+    "testing_btn": "Validando conexão...",
+    "test_success": "Google Drive conectado com sucesso! ({count} ações disponíveis)",
+    "test_save_hint": "Sua conta Google Drive está autorizada e pronta para uso nos agentes.",
+    "test_error_title": "Não foi possível validar o Google Drive",
+    "test_error_generic": "Verifique se você já autorizou a conta com o Google e se a Google Drive API está ativa."
+}

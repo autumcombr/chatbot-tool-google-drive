@@ -1,0 +1,45 @@
+{
+    "catalog_desc": "Connect Google Drive via OAuth2 so your agents can search files and inspect document metadata securely.",
+    "guide_title": "Connect Google Drive via OAuth2",
+    "guide_desc": "Create OAuth 2.0 credentials in Google Cloud, save your Client ID and Client Secret below, and click \"Connect with Google\" to grant read-only access to your files.",
+    "status_connected": "Account connected",
+    "status_disconnected": "Not connected",
+    "step_1": "Enable \"Google Drive API\" in Google Cloud and create an \"OAuth 2.0 Client ID (Web application)\" using the redirect URI below.",
+    "step_2": "Paste your Client ID and Client Secret below and click \"Save\".",
+    "step_3": "Click \"Connect with Google\" to authorize your account, then click \"Test connection\" to verify access.",
+    "open_console_btn": "Open Google Cloud Credentials",
+    "enable_api_badge": "Enable Google Drive API",
+    "docs_link": "Official Google Drive API docs",
+    "redirect_uri_label": "Authorized redirect URI (copy to Google Cloud):",
+    "connect_google_btn": "Connect with Google",
+    "reconnect_google_btn": "Reconnect Google account",
+    "oauth_save_first_hint": "Save your Client ID and Client Secret first to unlock the OAuth2 authorization button.",
+    "fields": {
+        "client_id": {
+            "label": "OAuth Client ID",
+            "hint": "Public identifier of your OAuth 2.0 Web Application in Google Cloud Console."
+        },
+        "client_secret": {
+            "label": "OAuth Client Secret",
+            "hint": "Secret stored encrypted at rest."
+        },
+        "access_token": {
+            "label": "Access Token (auto-filled by OAuth2)",
+            "hint": "Populated automatically after authorizing with Google."
+        },
+        "refresh_token": {
+            "label": "Refresh Token (auto-filled by OAuth2)",
+            "hint": "Used to renew access automatically when the token expires."
+        }
+    },
+    "advanced_toggle": "OAuth2 Tokens (populated automatically)",
+    "advanced_hint": "These tokens are saved automatically when connecting with Google. Only edit manually if importing existing tokens.",
+    "show_key": "Show",
+    "hide_key": "Hide",
+    "test_key_btn": "Test connection",
+    "testing_btn": "Validating connection...",
+    "test_success": "Google Drive connected successfully! ({count} actions ready)",
+    "test_save_hint": "Your Google Drive account is authorized and ready for your agents.",
+    "test_error_title": "Could not validate Google Drive",
+    "test_error_generic": "Please make sure you authorized your Google account and enabled the Google Drive API."
+}
