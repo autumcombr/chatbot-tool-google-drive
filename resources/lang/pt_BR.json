@@ -30,6 +30,15 @@
         "refresh_token": {
             "label": "Refresh Token (preenchido pelo OAuth2)",
             "hint": "Usado para renovar automaticamente o acesso quando o token expirar."
+        },
+        "root_folder_id": {
+            "label": "ID da Pasta Raiz (isolamento opcional)",
+            "placeholder": "1A2B3C4D5E6F7G8H9I",
+            "hint": "Opcional: limita pesquisas e define a pasta padrão para criar subpastas e salvar uploads."
+        },
+        "allow_write_actions": {
+            "label": "Habilitar escrita como Storage (Upload / Criar Pasta)",
+            "hint": "Desabilitado por padrão (somente leitura). Ative para permitir upload_drive_file e create_drive_folder."
         }
     },
     "advanced_toggle": "Tokens OAuth2 (preenchidos automaticamente)",

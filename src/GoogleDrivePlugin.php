@@ -24,7 +24,7 @@ class GoogleDrivePlugin extends AbstractToolPlugin implements OAuth2PluginInterf
 
     public function description(): string
     {
-        return 'Connect Google Drive via OAuth2 so your agents can search files and inspect document metadata securely.';
+        return 'Connect Google Drive via OAuth2 as cloud document storage: search files, inspect metadata, read Docs/Sheets/text content, create folders, and upload files.';
     }
 
     public function version(): string
@@ -39,7 +39,13 @@ class GoogleDrivePlugin extends AbstractToolPlugin implements OAuth2PluginInterf
 
     public function resources(): array
     {
-        return ['search_files', 'get_file_metadata'];
+        return [
+            'search_files',
+            'get_file_metadata',
+            'read_drive_file_content',
+            'create_drive_folder',
+            'upload_drive_file',
+        ];
     }
 
     public function configurationSchema(): array
@@ -85,6 +91,26 @@ class GoogleDrivePlugin extends AbstractToolPlugin implements OAuth2PluginInterf
                 'advanced' => true,
                 'placeholder' => '1//...',
                 'description' => 'Populated automatically after connecting with Google for offline access.',
+            ],
+            'root_folder_id' => [
+                'label' => 'Root Folder ID (optional isolation)',
+                'type' => 'string',
+                'input_type' => 'text',
+                'required' => false,
+                'encrypted' => false,
+                'advanced' => true,
+                'placeholder' => '1A2B3C4D5E6F7G8H9I',
+                'description' => 'Optional Google Drive Folder ID to scope searches, folder creation, and file uploads.',
+            ],
+            'allow_write_actions' => [
+                'label' => 'Allow Storage Write Actions (Upload / Create Folder)',
+                'type' => 'boolean',
+                'input_type' => 'checkbox',
+                'required' => false,
+                'encrypted' => false,
+                'advanced' => true,
+                'default' => false,
+                'description' => 'Disabled by default (read-only). Enable to expose create_drive_folder and upload_drive_file.',
             ],
         ];
     }
@@ -132,6 +158,7 @@ class GoogleDrivePlugin extends AbstractToolPlugin implements OAuth2PluginInterf
     {
         return [
             'https://www.googleapis.com/auth/drive.readonly',
+            'https://www.googleapis.com/auth/drive.file',
         ];
     }
 
@@ -279,6 +306,15 @@ class GoogleDrivePlugin extends AbstractToolPlugin implements OAuth2PluginInterf
             return null;
         }
 
-        return new GoogleDriveToolkit(accessToken: $accessToken);
+        $rootFolderId = is_string($settings['root_folder_id'] ?? null) && trim($settings['root_folder_id']) !== ''
+            ? trim($settings['root_folder_id'])
+            : null;
+        $allowWriteActions = filter_var($settings['allow_write_actions'] ?? false, FILTER_VALIDATE_BOOLEAN);
+
+        return new GoogleDriveToolkit(
+            accessToken: $accessToken,
+            rootFolderId: $rootFolderId,
+            allowWriteActions: $allowWriteActions,
+        );
     }
 }

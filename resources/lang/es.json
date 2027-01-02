@@ -30,6 +30,15 @@
         "refresh_token": {
             "label": "Refresh Token (completado por OAuth2)",
             "hint": "Se usa para renovar automáticamente el acceso cuando expire el token."
+        },
+        "root_folder_id": {
+            "label": "ID de Carpeta Raíz (aislamiento opcional)",
+            "placeholder": "1A2B3C4D5E6F7G8H9I",
+            "hint": "Opcional: restringe búsquedas y define el destino por defecto para carpetas y archivos subidos."
+        },
+        "allow_write_actions": {
+            "label": "Habilitar escritura de Storage (Subir / Crear Carpeta)",
+            "hint": "Deshabilitado por defecto (solo lectura). Actívalo para permitir upload_drive_file y create_drive_folder."
         }
     },
     "advanced_toggle": "Tokens OAuth2 (completados automáticamente)",

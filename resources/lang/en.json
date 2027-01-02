@@ -30,6 +30,15 @@
         "refresh_token": {
             "label": "Refresh Token (auto-filled by OAuth2)",
             "hint": "Used to renew access automatically when the token expires."
+        },
+        "root_folder_id": {
+            "label": "Root Folder ID (optional isolation)",
+            "placeholder": "1A2B3C4D5E6F7G8H9I",
+            "hint": "Optional Google Drive Folder ID to scope searches and default destination for uploads and folders."
+        },
+        "allow_write_actions": {
+            "label": "Allow Storage Write Actions (Upload / Create Folder)",
+            "hint": "Disabled by default (read-only). Enable to expose upload_drive_file and create_drive_folder."
         }
     },
     "advanced_toggle": "OAuth2 Tokens (populated automatically)",
